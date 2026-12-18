@@ -40,9 +40,9 @@ h3{margin:4px 0;font-size:17px}
 .sea{display:flex;gap:8px;margin-top:10px;font-size:14px;opacity:.92}.sea svg{width:18px;height:18px;flex:none;margin-top:2px}
 .sea.strong{background:#ffd76a;color:#3d2c00;border-radius:12px;padding:10px 12px;opacity:1;font-weight:600}
 .tmr{margin-top:12px;font-size:14px;opacity:.9;border-top:1px solid #ffffff33;padding-top:10px}
-.filter{position:sticky;top:57px;z-index:4;background:var(--bg);display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:8px 16px 10px;scrollbar-width:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--c);color:var(--t);border-radius:99px;padding:8px 16px;font:inherit;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
-.chip small{margin-left:5px;color:var(--m);font-weight:500}
+.filter{position:sticky;top:57px;z-index:4;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px;margin:0 -16px;padding:8px 16px 10px}
+.chip{flex:none;border:1px solid var(--line);background:var(--c);color:var(--t);border-radius:99px;padding:6px 13px;font:inherit;font-size:14px;font-weight:600;min-height:40px;cursor:pointer}
+.chip small{margin-left:4px;color:var(--m);font-weight:500}
 .chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}.chip[aria-pressed=true] small{color:#ffffffcc}
 .card[hidden],h2[hidden],#food div[hidden]{display:none}
 .yen{float:right;font-weight:800;letter-spacing:1px;color:rgba(128,146,150,.4);font-size:18px;line-height:1.2}.yen b{color:var(--p)}.stick{position:sticky;top:57px;z-index:4;background:var(--bg);margin:0 -16px;padding:0 16px 8px;box-shadow:0 6px 8px -8px #0003}.stick .filter{position:static}.legend{margin:0;font-size:13px;color:var(--m);white-space:nowrap;overflow-x:auto}.legend b{color:var(--p)}
@@ -66,7 +66,7 @@ h3{margin:4px 0;font-size:17px}
 #jump.show{opacity:1;pointer-events:auto;transform:none}
 #jump button{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--c);color:var(--p);font:inherit;font-size:14px;font-weight:700;border-radius:99px;padding:0 14px;min-height:40px;box-shadow:0 3px 10px #0002;cursor:pointer}
 #jump button svg{width:16px;height:16px}#jump button[hidden]{display:none}
-.fh{scroll-margin-top:160px}
+.fh{scroll-margin-top:200px}
 @media(prefers-reduced-motion:reduce){#jump{transition:none}}
 @media(prefers-reduced-motion:reduce){#toTop{transition:none}}
 /* 하단 탭 */
