@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1a2326" media="(prefers-color-scheme: dark)">
+<title>기타큐슈 여행 도우미</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:#f5f7f7;--c:#fff;--t:#16262a;--m:#66777b;--line:#e3e9ea;--p:#17707e;--p2:#0f5560;--tag:#e2f3ec;--tagt:#1c7656;--w:#fff1ee;--wt:#a3392b}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1517;--c:#1a2326;--t:#e6eef0;--m:#9fb0b4;--line:#2a3639;--p:#4fb3c0;--tag:#173a2f;--tagt:#7fd6b0;--w:#3a2220;--wt:#ffb4a6}nav button[aria-current=page] svg{background:#1e3a3e!important}.warn{border-color:#5a3029!important}.warn .jp{color:var(--t)!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+header.top{position:sticky;top:0;z-index:5;background:var(--c);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px 16px}
+header.top .logo{width:36px;height:36px;border-radius:10px;background:var(--p);color:#fff;display:grid;place-items:center}
+header.top small{display:block;color:var(--m);font-size:12px;line-height:1.2}header.top b{font-size:14px}
+main{max-width:560px;margin:auto;padding:20px 16px 110px}
+section[hidden]{display:none}
+.date{color:var(--m);font-size:14px;margin:0}h1{font-size:26px;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:18px;margin:28px 0 10px;display:flex;align-items:center;gap:6px}h2 svg{color:var(--p)}
+h3{margin:4px 0;font-size:17px}
+.card{background:var(--c);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card p{margin:6px 0}.ja{color:var(--m);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--tag);color:var(--tagt);border-radius:99px;padding:2px 10px;margin-right:4px}
+.meta{display:flex;gap:6px;align-items:center;color:var(--m);font-size:14px;margin:4px 0}.meta svg{width:16px;height:16px;flex:none}
+.btn{display:flex;justify-content:center;align-items:center;gap:6px;border:1px solid var(--p);color:var(--p);border-radius:12px;padding:10px;margin-top:10px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px}
+.btn svg{width:18px;height:18px}
+/* 날씨 */
+.wx{background:linear-gradient(135deg,#1f8390,#11505b);color:#fff;border-radius:22px;padding:20px;box-shadow:0 8px 24px #11505b33}
+.wx .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.wx .big{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.wx .big svg{width:44px;height:44px;vertical-align:-4px;margin-right:6px}
+.wx .sub{opacity:.85;font-size:14px}
+.wx .right{text-align:right;font-size:14px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.slots div,.days div{background:#ffffff1f;border-radius:14px;padding:10px;text-align:center;font-size:13px}
+.slots b{display:block;font-size:20px}.slots svg,.days svg{width:22px;height:22px;display:block;margin:4px auto}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 4px}
+.days b{display:block;font-size:15px}.days .rain{opacity:.85;font-size:12px}
+.advice{background:#ffffff26;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:15px;line-height:1.65}
+.advice svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
+.sea{display:flex;gap:8px;margin-top:10px;font-size:14px;opacity:.92}.sea svg{width:18px;height:18px;flex:none;margin-top:2px}
+.sea.strong{background:#ffd76a;color:#3d2c00;border-radius:12px;padding:10px 12px;opacity:1;font-weight:600}
+.tmr{margin-top:12px;font-size:14px;opacity:.9;border-top:1px solid #ffffff33;padding-top:10px}
+.filter{position:sticky;top:57px;z-index:4;background:var(--bg);display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:8px 16px 10px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--c);color:var(--t);border-radius:99px;padding:8px 16px;font:inherit;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
+.chip small{margin-left:5px;color:var(--m);font-weight:500}
+.chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}.chip[aria-pressed=true] small{color:#ffffffcc}
+.card[hidden],h2[hidden],#food div[hidden]{display:none}
+.yen{float:right;font-weight:800;letter-spacing:1px;color:rgba(128,146,150,.4);font-size:18px;line-height:1.2}.yen b{color:var(--p)}.stick{position:sticky;top:57px;z-index:4;background:var(--bg);margin:0 -16px;padding:0 16px 8px;box-shadow:0 6px 8px -8px #0003}.stick .filter{position:static}.legend{margin:0;font-size:13px;color:var(--m);white-space:nowrap;overflow-x:auto}.legend b{color:var(--p)}
+.flags{display:flex;gap:6px;flex-wrap:wrap}.flags span{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--m);border:1px solid var(--line);border-radius:99px;padding:1px 8px}.flags svg{width:13px;height:13px}
+.ttl{display:flex;align-items:center;gap:10px;margin:8px 0 2px}.ico{flex:none;width:40px;height:40px;border-radius:12px;background:#eef6f6;display:grid;place-items:center;font-size:22px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+@media(prefers-color-scheme:dark){.ico{background:#243235}}
+.tel{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--p);color:#fff;text-decoration:none;font-weight:800;font-size:18px;border-radius:12px;padding:10px 16px;margin:8px 6px 0 0;min-height:44px}
+.warn .tel{background:#c43d2c}
+.meds{margin:8px 0;padding-left:18px}.meds li{margin:6px 0}
+#bigBody{display:flex;flex-direction:column;gap:6px;align-items:center;overflow-y:auto;max-height:80vh}#bigBody{width:100%;padding:0 12px}#bigBody p{font-size:24px!important;margin-top:8px}#bigBody .rd{font-size:18px;font-weight:700;color:#17707e}#bigBody small{margin-bottom:6px}
+/* 맵기 */
+.warn{background:var(--w);border-color:#f6d3cc;color:var(--wt);cursor:pointer}
+.warn .jp{font-size:20px;font-weight:700;color:var(--t)}
+#big{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;gap:18px}
+#big[hidden]{display:none}#big p{margin:0;font-size:34px;font-weight:800;line-height:1.35;color:#111}#big small{color:#777;font-size:16px}
+#big button{margin-top:20px;border:0;background:var(--p);color:#fff;font:inherit;font-size:16px;border-radius:12px;padding:12px 28px}
+#toTop{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;border-radius:50%;border:0;background:var(--p);color:#fff;box-shadow:0 4px 14px #0004;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;cursor:pointer}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#jump{position:fixed;right:16px;bottom:calc(142px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s,bottom .2s}
+#jump.low{bottom:calc(84px + env(safe-area-inset-bottom))}
+#jump.show{opacity:1;pointer-events:auto;transform:none}
+#jump button{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--c);color:var(--p);font:inherit;font-size:14px;font-weight:700;border-radius:99px;padding:0 14px;min-height:40px;box-shadow:0 3px 10px #0002;cursor:pointer}
+#jump button svg{width:16px;height:16px}#jump button[hidden]{display:none}
+.fh{scroll-margin-top:160px}
+@media(prefers-reduced-motion:reduce){#jump{transition:none}}
+@media(prefers-reduced-motion:reduce){#toTop{transition:none}}
+/* 하단 탭 */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--c);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;color:var(--m);font:inherit;font-size:12px;padding:4px 0;cursor:pointer;min-height:48px}
+nav button svg{display:block;margin:0 auto 2px;width:22px;height:22px}
+nav button[aria-current=page]{color:var(--p);font-weight:700}
+nav button[aria-current=page] svg{background:#e4f1f2;border-radius:10px;padding:3px;width:34px;height:28px}
+button:focus-visible,a:focus-visible{outline:3px solid #f0a73a;outline-offset:2px}
+</style></head><body>
+<header class="top"><span class="logo"><i data-lucide="plane"></i></span><div><small>기타큐슈 여행 도우미</small><b id="tabname">홈</b></div></header>
+<main>
+<section id="home">
+  <p class="date" id="today"></p>
+  <h1>오늘의 기타큐슈</h1>
+  <div class="wx" id="wx"><p class="sub">날씨를 불러오고 있어요…</p></div>
+  <h2><i data-lucide="sparkles"></i>여행 기간 행사 (2/9~12)</h2>
+  <p class="ja">2026년 12월 기준 정보예요. 출발 전에 공식 안내를 한 번 확인하세요.</p>
+  <div id="events"></div>
+</section>
+<section id="spots" hidden><h1>관광지</h1><div class="filter" id="spotFilter" role="group" aria-label="분류"></div><div id="spotList"></div></section>
+<section id="food" hidden><h1>맛집</h1>
+  <div class="stick"><div class="filter" id="foodFilter" role="group" aria-label="지역"></div>
+  <p class="legend">가격 1인 대략 · <b>¥</b> ~1,000엔 · <b>¥¥</b> ~3,000엔 · <b>¥¥¥</b> 3,000엔~</p></div>
+  <div class="card warn" id="spicy" data-big="spicy" role="button" tabindex="0">
+    <p><i data-lucide="flame"></i> <b>매운 음식을 못 먹어요</b> · 누르면 크게 보여요</p>
+    <p class="jp" lang="ja">辛くしないでください</p>
+    <p class="ja">카라쿠 시나이데 쿠다사이 · 맵지 않게 해 주세요</p>
+  </div>
+  <h2 class="fh" id="h-meal"><i data-lucide="utensils"></i>식사</h2>
+  <div id="foodList"></div>
+  <h2 class="fh" id="h-sweet"><i data-lucide="cake-slice"></i>달콤한 디저트</h2>
+  <div id="sweetList"></div>
+  <h2 class="fh" id="h-iza"><i data-lucide="beer"></i>이자카야 · 가쿠우치</h2>
+  <div id="izaList"><p class="ja">자리에 앉으면 주문 안 해도 기본 안주(오토시)가 나오고 300~500엔 정도 붙어요. 명란(멘타이코)이나 카라시 렌콘은 매우니 주의하세요.</p></div>
+  <h2><i data-lucide="map-pin"></i>지금 있는 곳 주변</h2>
+  <a class="btn" href="https://www.google.com/maps/search/%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener"><i data-lucide="utensils"></i>내 주변 식당 찾기</a>
+  <a class="btn" href="https://www.google.com/maps/search/%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener"><i data-lucide="coffee"></i>내 주변 카페 찾기</a>
+</section>
+<section id="med" hidden><h1>의료</h1>
+  <p class="ja">배탈이 나거나 몸이 안 좋을 때 보세요. 번호는 2026년 12월에 공식 안내로 확인했어요.</p>
+
+  <div class="card warn"><h3 class="ttl"><span class="ico" aria-hidden="true">🚑</span><span>위급할 땐 119</span></h3>
+    <p>쓰러질 듯 아프거나 피를 토하는 등 급할 땐 바로 전화하세요. 구급차는 무료예요.</p>
+    <a class="tel" href="tel:119">119 구급차</a> <a class="tel" href="tel:110">110 경찰</a>
+    <p class="jp" lang="ja">救急車をお願いします</p><p class="ja">큐-큐-샤오 오네가이시마스 · 구급차를 불러 주세요</p></div>
+
+  <div class="card warn" data-big="sick" role="button" tabindex="0"><h3 class="ttl"><span class="ico" aria-hidden="true">🗣️</span><span>증상 말하기 · 누르면 크게 보여요</span></h3>
+    <p class="jp" lang="ja">お腹が痛いです</p><p class="ja">오나카가 이타이데스 · 배가 아파요</p>
+    <p class="jp" lang="ja">下痢をしています</p><p class="ja">게리오 시테이마스 · 설사를 해요</p></div>
+
+  <article class="card"><h3 class="ttl"><span class="ico" aria-hidden="true">☎️</span><span>24시간 한국어 상담</span></h3>
+    <p class="ja">Japan Visitor Hotline (일본정부관광국)</p>
+    <p>어느 병원에 가야 할지 모를 때, 통역이 필요할 때 전화하세요. 24시간 한국어로 도와줘요.</p>
+    <a class="tel" href="tel:+81-50-3816-2787">050-3816-2787</a>
+    <a class="btn" href="https://www.jnto.go.jp/emergency/" target="_blank" rel="noopener"><i data-lucide="search"></i>외국인 진료 가능 병원 찾기</a></article>
+
+  <h2><i data-lucide="pill"></i>배탈 났을 때 · 드럭스토어</h2>
+  <article class="card"><h3 class="ttl"><span class="ico" aria-hidden="true">💊</span><span>드럭스토어</span></h3>
+    <p class="ja"><span lang="ja">ドラッグストア</span> (도락구 스토아)</p>
+    <p>가벼운 배탈은 드럭스토어에서 약을 살 수 있어요. 마쓰모토키요시, 드럭스토어 모리, 다이코쿠 드럭 같은 체인이 역 주변에 많아요. 약사(薬剤師, 야쿠자이시)가 있는 매장에서 증상을 말하면 골라 줘요.</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%82%B9%E3%83%88%E3%82%A2%20%E7%8F%BE%E5%9C%A8%E5%9C%B0" target="_blank" rel="noopener"><i data-lucide="map-pin"></i>내 주변 드럭스토어</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%82%B9%E3%83%88%E3%82%A2%20%E5%B0%8F%E5%80%89%E9%A7%85" target="_blank" rel="noopener"><i data-lucide="map"></i>고쿠라역 주변</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%82%B9%E3%83%88%E3%82%A2%20%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85" target="_blank" rel="noopener"><i data-lucide="map"></i>모지코역 주변</a></article>
+
+  <article class="card"><h3 class="ttl"><span class="ico" aria-hidden="true">🏷️</span><span>일본에서 많이 쓰는 배탈 약</span></h3>
+    <p>약 이름을 보여 주고, 먹어도 되는지 약사에게 꼭 확인하세요. 평소 먹는 약이 있으면 함께 말하세요.</p>
+    <ul class="meds">
+      <li><b lang="ja">正露丸</b> (세이로간) · 한국 정로환 유사약<br><span class="ja">설사·배탈. 냄새가 강해서 냄새 덜한 당의정(糖衣) 제품도 있어요.</span></li>
+      <li><b lang="ja">ストッパ下痢止め</b> (스톳파 게리도메)<br><span class="ja">물 없이 녹여 먹는 설사약. 이동 중에 편해요.</span></li>
+      <li><b lang="ja">ビオフェルミン</b> (비오페르민)<br><span class="ja">유산균 정장제. 장 컨디션이 안 좋을 때.</span></li>
+      <li><b lang="ja">太田胃散</b> (오타이산)<br><span class="ja">과식·속쓰림·더부룩할 때 먹는 소화제.</span></li>
+    </ul>
+    <p class="ja">열이 높거나, 변에 피가 섞이거나, 하루 넘게 낫지 않으면 약 대신 병원에 가세요.</p></article>
+
+
+  <h2><i data-lucide="hospital"></i>병원</h2>
+  <article class="card"><h3 class="ttl"><span class="ico" aria-hidden="true">🏥</span><span>야간·휴일 급환센터</span></h3>
+    <p class="ja"><span lang="ja">北九州市立夜間・休日急患センター</span> (기타큐슈 시리쓰 야칸 큐-지쓰 큐-칸 센타)</p>
+    <p>밤이나 휴일에 갈 수 있는 시립 응급 진료소. 내과 진료가 있어요.</p>
+    <p class="meta"><i data-lucide="clock"></i>평일·토요일 19:30~23:30 (접수 23:00까지)</p>
+    <p class="meta"><i data-lucide="calendar"></i>일요일·공휴일 9:00~23:30 · <b>2/11(목)은 공휴일이라 아침부터 열어요</b></p>
+    <p class="meta"><i data-lucide="train-front"></i>고쿠라북구 바샤쿠 · 고쿠라역에서 택시 약 5분</p>
+    <a class="tel" href="tel:093-522-9999">093-522-9999</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82%E7%AB%8B%E5%A4%9C%E9%96%93%E3%83%BB%E4%BC%91%E6%97%A5%E6%80%A5%E6%82%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC" target="_blank" rel="noopener"><i data-lucide="map"></i>구글 지도에서 보기</a></article>
+
+  <article class="card"><h3 class="ttl"><span class="ico" aria-hidden="true">🩺</span><span>낮에는 동네 내과</span></h3>
+    <p class="ja"><span lang="ja">内科</span> (나이카) · 내과</p>
+    <p>평일 낮에는 가까운 내과 의원이 빨라요. 점심시간(12~14시쯤)과 평일 하루 오후, 토요일 오후에 쉬는 곳이 많아요.</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%86%85%E7%A7%91%20%E7%8F%BE%E5%9C%A8%E5%9C%B0" target="_blank" rel="noopener"><i data-lucide="map-pin"></i>내 주변 내과</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%86%85%E7%A7%91%20%E5%B0%8F%E5%80%89%E9%A7%85" target="_blank" rel="noopener"><i data-lucide="map"></i>고쿠라역 주변</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%86%85%E7%A7%91%20%E9%96%80%E5%8F%B8%E6%B8%AF%E9%A7%85" target="_blank" rel="noopener"><i data-lucide="map"></i>모지코역 주변</a></article>
+
+  <article class="card"><h3 class="ttl"><span class="ico" aria-hidden="true">🎒</span><span>병원 갈 때 챙길 것</span></h3>
+    <ul class="meds">
+      <li><b>여권</b></li>
+      <li><b>현금이나 카드</b> · 일본 건강보험이 없어서 진료비를 전부 내야 해요</li>
+      <li><b>여행자보험 증서</b></li>
+      <li><b>영수증과 진단서</b> · 귀국 후 보험 청구할 때 필요해요. <span lang="ja">診断書をください</span> (신단쇼오 쿠다사이)</li>
+    </ul></article>
+
+  <h2><i data-lucide="landmark"></i>한국 영사관</h2>
+  <article class="card"><h3 class="ttl"><span class="ico" aria-hidden="true">🏛️</span><span>주후쿠오카 대한민국 총영사관</span></h3>
+    <p>여권 분실이나 사건·사고가 생겼을 때 연락하세요.</p>
+    <p class="meta"><i data-lucide="clock"></i>평일 9:00~12:00, 13:30~17:30</p>
+    <a class="tel" href="tel:+81-92-771-0461">092-771-0461</a>
+    <p class="ja">근무시간 외 사건·사고: 080-8588-2806 · 여권 분실: 080-2956-6736<br>외교부 영사콜센터(24시간): +82-2-3210-0404</p></article>
+</section>
+</main>
+<div id="big" hidden role="dialog" aria-label="크게 보기"><div id="bigBody"></div><button id="bigClose">닫기</button></div>
+<div id="jump" aria-label="맛집 바로가기"><button data-j="h-meal"><i data-lucide="utensils"></i>식사</button><button data-j="h-sweet"><i data-lucide="cake-slice"></i>디저트</button><button data-j="h-iza"><i data-lucide="beer"></i>이자카야</button></div>
+<button id="toTop" aria-label="맨 위로"><i data-lucide="arrow-up"></i></button>
+<nav>
+  <button data-t="home"><i data-lucide="house"></i>홈</button>
+  <button data-t="spots"><i data-lucide="landmark"></i>관광지</button>
+  <button data-t="food"><i data-lucide="utensils"></i>맛집</button>
+  <button data-t="med"><i data-lucide="stethoscope"></i>의료</button>
+</nav>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const map=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const mapBtn=q=>`<a class="btn" href="${map(q)}" target="_blank" rel="noopener"><i data-lucide="map"></i>구글 지도에서 보기</a>`;
+const icons=()=>window.lucide&&lucide.createIcons();
+let TRIP=["2027-02-09","2027-02-10","2027-02-11","2027-02-12"];
+const WD=["일","월","화","수","목","금","토"];
+// 일본 시간 기준 오늘
+const TODAY=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+// 미리보기용: 주소 끝에 #test-0 이면 오늘부터 여행 중, #test-5 면 5일 뒤 출발로 가정
+const shift=(location.hash.match(/^#test-(\d+)$/)||[])[1];
+const plus=(d,n)=>new Date(Date.parse(d+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+if(shift!=null)TRIP=TRIP.map((_,i)=>plus(TODAY,+shift+i));
+const md=d=>{const x=new Date(d+"T12:00:00+09:00");return `${x.getUTCMonth()+1}/${x.getUTCDate()}(${WD[(x.getUTCDay())]})`};
+const fixDay=d=>{const x=new Date(d+"T12:00:00+09:00");return `${x.getUTCMonth()+1}월 ${x.getUTCDate()}일 (${WD[x.getUTCDay()]})`};
+$("#today").textContent=fixDay(TODAY)+" · 일본 시간";
+
+
+const READ={"瓦そば たかせ":"가와라소바 다카세","海人":"카이토","寿し処光本":"스시도코로 미쓰모토","こがねむし":"고가네무시","二代目清美食堂":"니다이메 키요미 쇼쿠도","ミルクホール門司港":"미루쿠 호루 모지코","六曜舘":"로쿠요칸","門司港地ビール工房":"모지코 지비루 코보","酒房 武蔵":"슈보 무사시","まつ藤":"마쓰후지","炉ばた あお季":"로바타 아오키","赤壁酒店":"아카카베 사케텐","平尾酒店":"히라오 사케텐","井手商店":"이데 쇼텐","三宜楼茶寮KAITO":"산기로 사료 카이토","だるま堂":"다루마도","湖月堂 喫茶去":"코게쓰도 킷사코","Mooon de Retro":"몬 데 레토로","門司港バナナ":"모지코 바나나","梅ヶ枝餅":"우메가에모치","くろがね堅パン":"쿠로가네 카타판","資さんうどん":"스케상 우동","シロヤ":"시로야","BEAR FRUITS":"베아 후루츠","伽哩本舗":"카레 혼포","活きいき馬関街":"이키이키 바칸가이","ふく料理":"후쿠 료리","ぬか炊き":"누카다키","門司港レトロ浪漫灯彩":"모지코 레토로 로만 토사이","小倉イルミネーション":"고쿠라 이루미네숀","リバーウォーク北九州":"리바 워쿠 기타큐슈","時刻表に載らない鉄道企画展":"지코쿠효니 노라나이 테쓰도 기카쿠텐","門司港レトロひなまつり":"모지코 레토로 히나마쓰리","小倉城":"고쿠라조","赤間神宮":"아카마 진구","門司港レトロ":"모지코 레토로","魚町銀天街":"우오마치 긴텐가이","旦過市場":"탄가 이치바","唐戸市場":"가라토 이치바","皿倉山":"사라쿠라야마","門司港レトロ展望室":"모지코 레토로 텐보시쓰","和布刈公園":"메카리 코엔","関門トンネル人道":"간몬 톤네루 진도","九州鉄道記念館":"규슈 테쓰도 기넨칸","北九州市漫画ミュージアム":"기타큐슈시 망가 뮤지아무","いのちのたび博物館":"이노치노타비 하쿠부쓰칸","TOTOミュージアム":"토토 뮤지아무","海響館":"가이쿄칸","太宰府天満宮":"다자이후 텐만구"};
+const PRICE={"瓦そば たかせ":2,"海人":2,"寿し処光本":2,"こがねむし":1,"二代目清美食堂":1,"ミルクホール門司港":1,"六曜舘":1,"門司港地ビール工房":2,"酒房 武蔵":2,"まつ藤":2,"炉ばた あお季":2,"赤壁酒店":1,"平尾酒店":1,"井手商店":1,"三宜楼茶寮KAITO":3,"だるま堂":1,"資さんうどん":1,"BEAR FRUITS":2,"伽哩本舗":2,"活きいき馬関街":2,"ふく料理":3,"ぬか炊き":1,"シロヤ":1,"湖月堂 喫茶去":1,"Mooon de Retro":1,"門司港バナナ":1,"梅ヶ枝餅":1,"くろがね堅パン":1};
+const yen=j=>PRICE[j]?`<span class="yen" aria-label="가격대 3단계 중 ${PRICE[j]}"><b>${"¥".repeat(PRICE[j])}</b>${"¥".repeat(3-PRICE[j])}</span>`:"";
+const ICON={"瓦そば たかせ":"🍲","海人":"🍣","寿し処光本":"🦐","こがねむし":"🍽️","二代目清美食堂":"🍥","ミルクホール門司港":"🍮","六曜舘":"☕","門司港地ビール工房":"🍺","小倉城":"🏯","赤間神宮":"⛩️","門司港レトロ":"⚓","魚町銀天街":"🛍️","旦過市場":"🐟","唐戸市場":"🍣","皿倉山":"🌃","門司港レトロ展望室":"🔭","和布刈公園":"🌉","関門トンネル人道":"🚶","九州鉄道記念館":"🚂","北九州市漫画ミュージアム":"📚","いのちのたび博物館":"🦖","TOTOミュージアム":"🚽","海響館":"🐡","太宰府天満宮":"🌸",
+"だるま堂":"🥢","資さんうどん":"🍜","BEAR FRUITS":"🍛","伽哩本舗":"🧀","活きいき馬関街":"🍣","ふく料理":"🐡","ぬか炊き":"🐟",
+"シロヤ":"🥐","湖月堂 喫茶去":"🌰","Mooon de Retro":"🍨","門司港バナナ":"🍌","梅ヶ枝餅":"🍡","くろがね堅パン":"🍪",
+"酒房 武蔵":"🍶","まつ藤":"🐟","炉ばた あお季":"🍢","赤壁酒店":"🍺","平尾酒店":"🍻","井手商店":"🥃","三宜楼茶寮KAITO":"🐡",
+"門司港レトロ浪漫灯彩":"🏮","小倉イルミネーション":"✨","リバーウォーク北九州":"🎄","時刻表に載らない鉄道企画展":"🚂","門司港レトロひなまつり":"🎎"};
+const ico=j=>ICON[j]?`<span class="ico" aria-hidden="true">${ICON[j]}</span>`:"";
+/* ---------- 행사 ---------- */
+const EVENTS=[
+ ["축제","모지코 레트로 등불","門司港レトロ浪漫灯彩","레트로 건물과 항구를 은은한 불빛이 감싸는 겨울 야경. 무료.","겨울~봄 (여행 기간 진행)","門司港レトロ"],
+ ["축제","고쿠라 일루미네이션","小倉イルミネーション","고쿠라역 앞과 무라사키강 강변이 반짝이는 도심 조명.","11월 ~ 2월 말 (예정)","紫川 小倉"],
+ ["전시","리버워크 대형 트리","リバーウォーク北九州","높이 15m 트리. 고쿠라성 바로 옆. 무료.","11/3 ~ 2/28 (예정)","リバーウォーク北九州"],
+ ["전시","철도 기획전","時刻表に載らない鉄道企画展","모지코 규슈철도기념관 일대 전시.","12/15 ~ 2/16","九州鉄道記念館"],
+ ["축제","모지코 히나마쓰리","門司港レトロひなまつり","옛 히나 인형 전시. 2026년엔 2/7~3/1에 열렸어요. 2027년 일정은 발표 전.","일정 미확정","門司港 三宜楼"]];
+$("#events").innerHTML=EVENTS.map(([g,n,j,x,p,q])=>`<article class="card" data-cat="${g}"><span class="tag">${g}</span><h3 class="ttl">${ico(j)}<span>${n}</span></h3><p class="ja"><span lang="ja">${j}</span> (${READ[j]})</p><p>${x}</p><p class="meta"><i data-lucide="calendar"></i>${p}</p>${mapBtn(q)}</article>`).join("");
+
+/* ---------- 관광지 ---------- */
+const SPOTS=[
+ ["역사","고쿠라성","小倉城","천수각 안에서 고쿠라 역사를 체험해요. 성 정원과 야사카 신사도 바로 옆이에요.","고쿠라역 도보 약 15분","小倉城","실내"],
+ ["역사","아카마 신궁","赤間神宮","용궁처럼 생긴 새빨간 문이 인상적인 시모노세키의 신사. 바다를 등지고 있어 사진이 예뻐요.","가라토 시장 도보 약 10분","赤間神宮","무료"],
+ ["거리","모지코 레트로","門司港レトロ","항구 옆 옛 서양식 건물 거리. 저녁 조명이 예뻐요. 바닷바람이 세니 따뜻하게.","고쿠라 → JR 모지코역 약 15분","門司港レトロ","무료,야경"],
+ ["거리","우오마치 긴텐가이","魚町銀天街","일본 최초의 아케이드 상점가. 지붕이 있어 비 오는 날 걷기 좋아요.","고쿠라역 도보 약 5분","魚町銀天街","무료,실내"],
+ ["거리","탄가 시장","旦過市場","100년 넘은 '기타큐슈의 부엌'. 재정비 공사 중이라 일부 가게는 임시 매장.","고쿠라역 도보 약 10분","旦過市場","무료"],
+ ["거리","가라토 시장","唐戸市場","시모노세키 어시장. 금·토·일·공휴일엔 초밥 노점(바칸가이)이 열려요. 복어도 유명.","모지코에서 간몬 연락선으로 약 5분","唐戸市場",""],
+ ["전망","사라쿠라산 전망대","皿倉山","'신 일본 3대 야경' 명소. 정상은 시내보다 훨씬 추워요. 케이블카 운행 시간 확인.","JR 야하타역에서 셔틀·택시","皿倉山ケーブルカー","야경"],
+ ["전망","모지코 레트로 전망실","門司港レトロ展望室","31층에서 간몬 해협과 간몬대교를 내려다봐요. 해 질 녘과 야경이 좋아요. 휴관일 확인.","모지코역 도보 약 5분","門司港レトロ展望室","실내,야경"],
+ ["전망","메카리 공원","和布刈公園","간몬대교를 바로 아래에서 올려다보는 해협 전망 공원. 보도터널 입구 근처.","모지코역에서 버스 약 10분","和布刈公園","무료"],
+ ["체험","간몬 해저 보도터널","関門トンネル人道","바다 밑 780m를 걸어서 규슈에서 혼슈로. 가운데 현 경계선이 기념사진 명소.","모지코역에서 버스 약 10분","関門トンネル人道 門司側","무료,실내"],
+ ["체험","규슈철도기념관","九州鉄道記念館","옛 증기기관차와 특급열차 전시, 운전 시뮬레이터도 있어요.","모지코역 도보 약 3분","九州鉄道記念館","실내"],
+ ["체험","만화 뮤지엄","北九州市漫画ミュージアム","만화를 보고 읽고 그리는 공간. 아루아루시티 5~6층. 화요일 휴관.","고쿠라역 바로 옆","北九州市漫画ミュージアム","실내"],
+ ["체험","이노치노타비 박물관","いのちのたび博物館","거대한 공룡 골격이 늘어선 자연사·역사 박물관.","JR 스페이스월드역 도보 약 5분","いのちのたび博物館","실내"],
+ ["체험","TOTO 뮤지엄","TOTOミュージアム","변기와 화장실의 역사를 보여 주는 이색 박물관. 입장 무료, 휴관일 확인.","고쿠라역에서 택시 약 10분","TOTOミュージアム","실내,무료"],
+ ["체험","가이쿄칸 수족관","海響館","복어 종류를 아주 많이 전시하는 시모노세키 수족관.","가라토 시장 바로 옆","海響館","실내"],
+ ["근교","다자이후 텐만구","太宰府天満宮","학문의 신을 모신 신사. 2월이 매화 제철이에요. 참배길 우메가에모치(구운 떡)도 명물.","고쿠라 → 하카타 신칸센 약 15분, 니시테츠 전철 약 40분","太宰府天満宮","무료"]];
+const CATS=["전체",...new Set(SPOTS.map(x=>x[0]))];
+const FL={"실내":"house","무료":"ticket","야경":"moon"};
+$("#spotList").innerHTML=SPOTS.map(([g,n,j,x,a,q,f])=>`<article class="card" data-cat="${g}"><span class="tag">${g}</span><h3 class="ttl">${ico(j)}<span>${n}</span></h3><p class="ja"><span lang="ja">${j}</span> (${READ[j]})</p>${f?`<p class="flags">${f.split(",").map(k=>`<span><i data-lucide="${FL[k]}"></i>${k}</span>`).join("")}</p>`:""}<p>${x}</p><p class="meta"><i data-lucide="train-front"></i>${a}</p>${mapBtn(q)}</article>`).join("");
+$("#spotFilter").innerHTML=CATS.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==="전체"}">${c}<small>${c==="전체"?SPOTS.length:SPOTS.filter(x=>x[0]===c).length}</small></button>`).join("");
+$$("#spotFilter .chip").forEach(b=>b.onclick=()=>{const c=b.dataset.c;$$("#spotFilter .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));$$("#spotList .card").forEach(k=>k.hidden=c!=="전체"&&k.dataset.cat!==c)});
+
+/* ---------- 맛집 ---------- */
+const FOOD=[
+ ["고쿠라","다루마도 (야키우동)","だるま堂","고쿠라가 발상지인 야키우동의 원조 가게. 작은 가게라 줄을 설 수 있어요. 영업시간은 지도에서 확인.","맵지 않아요","小倉 だるま堂 焼うどん"],
+ ["고쿠라","스케상 우동","資さんうどん","기타큐슈 사람들의 소울 우동 체인. 고보텐 우동과, 후식으로 달콤한 오하기(팥 찹쌀떡)가 인기. 늦게까지 열어요.","맵지 않아요","資さんうどん 小倉"],
+ ["모지코","베어프루츠 (야키카레)","BEAR FRUITS","모지코 명물 야키카레 인기 가게. 모지코역 근처, 대체로 11:00~21:00.","주문 때 맵기 확인","BEAR FRUITS 門司港"],
+ ["모지코","카레혼포 (야키카레)","伽哩本舗","레트로 지구 건물 2층, 바다가 보이는 야키카레 가게.","주문 때 맵기 확인","伽哩本舗 門司港レトロ"],
+ ["시모노세키","가라토 시장 초밥","活きいき馬関街","시장 안 노점에서 초밥을 한 점씩 골라 바닷가에서 먹어요. 금·토·일·공휴일, 15시쯤 끝나요.","맵지 않아요","唐戸市場"],
+ ["시모노세키","복어 요리","ふく料理","시모노세키는 복어의 본고장. 코스는 비싼 편이지만 점심 정식은 더 저렴해요. 폰즈에 넣는 빨간 무즙(모미지오로시)은 살짝 매우니 빼 달라고 하세요.","모미지오로시 빼기","下関 ふぐ 唐戸"],
+ ["고쿠라","누카다키","ぬか炊き","정어리·고등어를 쌀겨 된장에 조린 향토 음식. 탄가 시장에서. 고추가 들어가는 집도 있어요.","맵기 확인","旦過市場 ぬか炊き"],
+ ["모지코","가와라소바 다카세","瓦そば たかせ","뜨겁게 달군 기와 위에 녹차 메밀국수와 소고기·지단을 올려 지글지글 내는 '가와라소바'. 2층이라 모지코 풍경이 보여요. 복어 요리도 있어요.","쓰유에 넣는 빨간 무즙은 빼 달라고 하세요","瓦そば たかせ 門司港レトロ店"],
+ ["모지코","카이토 (복어·회전초밥)","海人","생선 도매상이 직접 하는 복어·회전초밥집. 점심 11~15시. 수요일 휴무(2/10 수요일 쉬어요).","맵지 않아요","海人 門司港本店"],
+ ["모지코","스시도코로 미쓰모토","寿し処光本","모지코역 바로 앞 초밥·해산물덮밥집. 카운터에서 생선 진열장을 보며 먹어요.","맵지 않아요","寿し処光本 門司港"],
+ ["모지코","고가네무시","こがねむし","쇼와 시대 분위기 그대로인 레트로 경양식집. 야키카레가 인기예요.","주문 때 맵기 확인","こがねむし 門司港"],
+ ["모지코","니다이메 키요미 쇼쿠도","二代目清美食堂","동네 식당. 짬뽕에서 나온 450엔짜리 명물 면요리 '찬라'가 유명해요.","맵지 않아요","二代目清美食堂 門司港"]];
+$("#foodList").innerHTML=FOOD.map(([g,n,j,x,h,q])=>`<article class="card" data-cat="${g}"><span class="tag">${g}</span>${yen(j)}<h3 class="ttl">${ico(j)}<span>${n}</span></h3><p class="ja"><span lang="ja">${j}</span> (${READ[j]})</p><p>${x}</p><p class="meta"><i data-lucide="flame"></i>${h}</p>${mapBtn(q)}</article>`).join("");
+const SWEETS=[
+ ["고쿠라","시로야 베이커리","シロヤ","고쿠라역 앞 오래된 빵집. 연유가 쭉 흘러나오는 '사니빵'이 명물이에요. 값이 싸서 여러 개 골라 먹기 좋아요.","고쿠라역 바로 앞","シロヤ 小倉駅前"],
+ ["고쿠라","코게쓰도 (화과자 찻집)","湖月堂 喫茶去","1895년부터 이어 온 기타큐슈의 화과자 노포. 밤 만주(구리만주)와 경단 단팥죽(시라타마 젠자이)이 인기예요.","고쿠라역 도보 약 3분","湖月堂 喫茶去 小倉"],
+ ["모지코","몬 데 레토로 (과일 디저트)","Mooon de Retro","옛 모지 세관 1층 카페. 구운 바나나에 초콜릿 아이스크림을 올린 '야키바나나 파르페'는 모지코에서만 먹을 수 있어요.","모지코역 도보 약 5분","Mooon de Retro 旧門司税関"],
+ ["모지코","모지코 바나나 디저트","門司港バナナ","모지코는 '바나나 떨이 판매'가 시작된 곳이라 바나나 파르페·바나나 토스트를 파는 카페가 많아요.","레트로 지구 곳곳","門司港 バナナ スイーツ"],
+ ["근교","우메가에모치","梅ヶ枝餅","다자이후 참배길의 명물. 겉은 바삭, 속은 팥소가 든 따끈한 구운 찹쌀떡이에요.","다자이후 텐만구 참배길","太宰府 梅ヶ枝餅"],
+ ["고쿠라","쿠로가네 카타판","くろがね堅パン","옛 야하타 제철소 노동자 간식이던 은은하게 단 비스킷. 엄청 딱딱해서 깨물 때 조심하세요.","고쿠라역 기념품 가게 등","くろがね堅パン 小倉駅"],
+ ["모지코","밀크홀 모지코","ミルクホール門司港","쇼와 느낌 가득한 찻집. 탱글한 푸딩과 밀크셰이크가 인기라 사진 찍기에도 좋아요.","모지코역 도보 약 2분","ミルクホール 門司港"],
+ ["모지코","로쿠요칸","六曜舘","빨간 벽돌과 옛 간판이 그대로인 오래된 다방. 커피 한 잔 하며 쉬어 가기 좋아요.","레트로 지구","六曜舘 門司港"]];
+$("#sweetList").innerHTML=SWEETS.map(([g,n,j,x,a,q])=>`<article class="card" data-cat="${g}"><span class="tag">${g}</span>${yen(j)}<h3 class="ttl">${ico(j)}<span>${n}</span></h3><p class="ja"><span lang="ja">${j}</span> (${READ[j]})</p><p>${x}</p><p class="meta"><i data-lucide="map-pin"></i>${a}</p>${mapBtn(q)}</article>`).join("");
+const IZA=[
+ ["고쿠라","슈보 무사시","酒房 武蔵","60년 넘은 대중 이자카야. 안주 50가지 이상이 대부분 500엔 안팎이고, 규슈 사케·소주가 많아요. 정어리를 쌀겨 된장에 조린 요리도 있어요.","고쿠라역 남쪽 교마치 상점가 · 16시 30분쯤 문 열어요","酒房 武蔵 小倉"],
+ ["고쿠라","마쓰후지","まつ藤","후쿠오카 향토 요리 '고마사바(참깨 소스 고등어회)'가 인기인 이자카야. 건물 지하 1층.","고쿠라역 도보 약 6분","まつ藤 小倉"],
+ ["고쿠라","로바타 아오키","炉ばた あお季","이자카야 많은 우오마치에서 회와 꼬치구이로 평이 좋은 화로구이집.","우오마치 · 고쿠라역 도보 약 5분","炉ばた あお季 小倉"],
+ ["고쿠라","아카카베 사케텐 (가쿠우치)","赤壁酒店","탄가 시장 안 70년 넘은 술가게 겸 선술집. 서서 한 잔 하며 명물 누카다키를 곁들여요. 아침 10시부터 열어요.","탄가 시장 안","赤壁酒店 旦過"],
+ ["고쿠라","히라오 사케텐 (가쿠우치)","平尾酒店","방송에도 자주 나오는 유명 가쿠우치. 처음 가는 사람도 들어가기 편한 분위기예요.","모노레일 탄가역 근처","平尾酒店 小倉"],
+ ["고쿠라","이데 쇼텐 (가쿠우치)","井手商店","서서 마시는 카운터 말고도 옆 창고 공간에 앉아서 마실 수 있는 넓은 가쿠우치.","고쿠라역 근처","井手商店 角打ち 小倉"],
+ ["모지코","산기로 사료 카이토 (복어)","三宜楼茶寮KAITO","1931년에 지은 옛 요정 건물에서 자주복 요리를 먹는 곳. 특별한 저녁 한 번에 좋아요. 식사는 완전 예약제이고, 건물 안 찻집에선 말차와 모나카도 즐길 수 있어요.","모지코역 도보 약 10분","三宜楼茶寮 KAITO 門司港"],
+ ["모지코","모지코 지비루 코보","門司港地ビール工房","모지코에서 직접 만든 수제 맥주를 마시는 양조장 레스토랑. 레트로 지구 안이라 야경 산책 전후로 들르기 좋아요.","레트로 지구","門司港地ビール工房"]];
+$("#izaList").insertAdjacentHTML("beforeend",IZA.map(([g,n,j,x,a,q])=>`<article class="card" data-cat="${g}"><span class="tag">${g}</span>${yen(j)}<h3 class="ttl">${ico(j)}<span>${n}</span></h3><p class="ja"><span lang="ja">${j}</span> (${READ[j]})</p><p>${x}</p><p class="meta"><i data-lucide="map-pin"></i>${a}</p>${mapBtn(q)}</article>`).join(""));
+const FA=["전체","고쿠라","모지코","시모노세키","근교"],ALL=[...FOOD,...SWEETS,...IZA];
+$("#foodFilter").innerHTML=FA.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==="전체"}">${c}<small>${ALL.filter(x=>c==="전체"||x[0]===c).length}</small></button>`).join("");
+$$("#foodFilter .chip").forEach(b=>b.onclick=()=>{const c=b.dataset.c;$$("#foodFilter .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ $$("#foodList .card,#sweetList .card,#izaList .card").forEach(k=>k.hidden=c!=="전체"&&k.dataset.cat!==c);
+ $$("#food .fh").forEach(h=>{const L=h.nextElementSibling,v=!!L.querySelector(".card:not([hidden])");h.hidden=!v;L.hidden=!v});fab()});
+const BIG={spicy:[["辛くしないで<br>ください","카라쿠 시나이데 쿠다사이","맵지 않게 해 주세요"],["辛いものが<br>食べられません","카라이 모노가 타베라레마셍","매운 것을 못 먹어요"],["唐辛子抜きで<br>お願いします","토-가라시 누키데 오네가이시마스","고추는 빼 주세요"]],
+ sick:[["お腹が痛いです","오나카가 이타이데스","배가 아파요"],["下痢をしています","게리오 시테이마스","설사를 해요"],["吐き気がします","하키케가 시마스","속이 메스꺼워요"],["熱があります","네쓰가 아리마스","열이 나요"],["胃腸薬は<br>ありますか","이초-야쿠와 아리마스카","위장약 있나요?"],["病院に<br>行きたいです","뵤-인니 이키타이데스","병원에 가고 싶어요"]]};
+const big=$("#big"),openBig=k=>{$("#bigBody").innerHTML=BIG[k].map(([a,r,b])=>`<p lang="ja">${a}</p><span class="rd">${r}</span><small>${b}</small>`).join("");location.hash="big"};
+$$("[data-big]").forEach(el=>{el.onclick=()=>openBig(el.dataset.big);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openBig(el.dataset.big)}}});$("#bigClose").onclick=()=>history.back();
+
+/* ---------- 탭 ---------- */
+const NAMES={home:"홈",spots:"관광지",food:"맛집",med:"의료"};
+let cur=null;
+function go(t){cur=t;$$("main section").forEach(s=>s.hidden=s.id!==t);$$("nav button").forEach(b=>b.dataset.t===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));$("#tabname").textContent=NAMES[t];scrollTo(0,0)}
+$$("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.t===cur)scrollTo(0,0);else location.hash=b.dataset.t});
+function route(){const h=location.hash.slice(1);if(h==="big"){big.hidden=false;return}big.hidden=true;const t=NAMES[h]?h:"home";if(t!==cur)go(t)}
+if(location.hash==="#big")history.replaceState(null,"","#home");
+addEventListener("hashchange",route);route();
+const top=$("#toTop"),jump=$("#jump");
+const fab=()=>{const on=scrollY>400;top.classList.toggle("show",on);jump.classList.toggle("show",cur==="food");jump.classList.toggle("low",!on);$$("#jump button").forEach(b=>b.hidden=$("#"+b.dataset.j).hidden)};
+addEventListener("scroll",fab,{passive:true});addEventListener("hashchange",fab);fab();
+$$("#jump button").forEach(b=>b.onclick=()=>$("#"+b.dataset.j).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+top.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+
+/* ---------- 날씨 ---------- */
+const WX=c=>c===0?["sun","맑음"]:c<=2?["cloud-sun","구름 조금"]:c===3?["cloud","흐림"]:c<=48?["cloud-fog","안개"]:c<=57?["cloud-drizzle","이슬비"]:c<=67||(c>=80&&c<=82)?["cloud-rain","비"]:c<=77||c===85||c===86?["cloud-snow","눈"]:["cloud-lightning","뇌우"];
+const ic=c=>`<i data-lucide="${WX(c)[0]}"></i>`;
+const R=Math.round;
+function advice(feel,rain,wind,nightT){
+ let s=feel<=2?"꽤 추운 날이에요. 패딩처럼 두툼한 외투에 니트를 받쳐 입고, 목도리와 장갑까지 챙기면 든든할 거예요.":
+  feel<=7?"쌀쌀한 날이에요. 코트나 두께감 있는 외투에 니트를 입으면 좋겠어요. 목도리 하나 있으면 저녁에 요긴해요.":
+  feel<=12?"선선한 편이에요. 가벼운 코트나 자켓에 긴팔이면 충분하고, 저녁엔 한 겹 더 걸칠 수 있게 준비하세요.":
+  "포근한 날이에요. 얇은 자켓 정도면 충분해요.";
+ if(nightT!=null)s+=` 밤에는 ${nightT}°까지 내려가니, 저녁에 나갈 땐 한 겹 더 챙기세요.`;
+ if(wind>=25)s+=" 바람이 강해서 실제보다 더 춥게 느껴질 거예요. 목을 감쌀 것을 꼭 챙기세요.";
+ if(rain>=40)s+=" 비 소식이 있으니 접는 우산을 가방에 넣어 두세요.";
+ return s}
+const SEA=w=>`<p class="sea${w>=25?" strong":""}"><i data-lucide="wind"></i><span>모지코·간몬 해협 쪽은 바닷바람이 세서 실제 기온보다 더 춥게 느껴져요.${w>=25?` 오늘은 바람이 특히 강해요 (최대 ${R(w)}km/h).`:""}</span></p>`;
+const URL="https://api.open-meteo.com/v1/forecast?latitude=33.886&longitude=130.883&timezone=Asia%2FTokyo&forecast_days=16"+
+ "&current=temperature_2m,apparent_temperature,weather_code"+
+ "&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability"+
+ "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_probability_max,wind_speed_10m_max";
+const box=$("#wx");
+const load=()=>fetch(URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(W=>{
+ const D=W.daily,H=W.hourly,di=d=>D.time.indexOf(d),hr=(d,h)=>H.time.indexOf(`${d}T${String(h).padStart(2,"0")}:00`);
+ const onTrip=TODAY>=TRIP[0]&&TODAY<=TRIP[3];
+ if(onTrip&&di(TODAY)>=0){
+  const i=di(TODAY),c=W.current,slot=h=>{const k=hr(TODAY,h);return{t:R(H.temperature_2m[k]),f:H.apparent_temperature[k],c:H.weather_code[k],r:H.precipitation_probability[k]}};
+  const S=[["아침",8],["낮",14],["밤",20]].map(([n,h])=>({n,...slot(h)}));
+  const nt=S[2].t<=S[1].t-3?S[2].t:null,feel=Math.min(S[0].f,S[1].f);
+  const j=di(TRIP[3])>=0&&TODAY<TRIP[3]?i+1:-1;
+  box.innerHTML=`<div class="row"><div><p class="sub">오늘의 날씨 · ${WX(c.weather_code)[1]}</p><div class="big">${ic(c.weather_code)}${R(c.temperature_2m)}°</div><p class="sub">체감 ${R(c.apparent_temperature)}°</p></div>
+   <div class="right">최저 ${R(D.temperature_2m_min[i])}° / 최고 ${R(D.temperature_2m_max[i])}°<br>비 확률 ${D.precipitation_probability_max[i]}%<br>바람 최대 ${R(D.wind_speed_10m_max[i])}km/h</div></div>
+   <div class="slots">${S.map(s=>`<div>${s.n}${ic(s.c)}<b>${s.t}°</b>비 ${s.r}%</div>`).join("")}</div>
+   <p class="advice"><i data-lucide="shirt"></i>${advice(feel,D.precipitation_probability_max[i],D.wind_speed_10m_max[i],nt)}</p>
+   ${SEA(D.wind_speed_10m_max[i])}
+   ${j>0?`<p class="tmr">내일 ${md(D.time[j])} · ${WX(D.weather_code[j])[1]} · ${R(D.temperature_2m_min[j])}° / ${R(D.temperature_2m_max[j])}° · 비 ${D.precipitation_probability_max[j]}%</p>`:""}`;
+ }else if(TODAY<TRIP[0]){
+  const dd=R((new Date(TRIP[0]+"T00:00:00+09:00")-new Date(TODAY+"T00:00:00+09:00"))/864e5);
+  const ok=TRIP.every(d=>di(d)>=0);
+  const days=ok?TRIP.map(d=>{const i=di(d);return{d,i,c:D.weather_code[i],lo:R(D.temperature_2m_min[i]),hi:R(D.temperature_2m_max[i]),r:D.precipitation_probability_max[i],f:D.apparent_temperature_min[i],w:D.wind_speed_10m_max[i]}}):[];
+  const cold=ok?days.reduce((a,b)=>a.f<b.f?a:b):null;
+  box.innerHTML=`<div class="row"><div><p class="sub">여행까지</p><div class="big">D-${dd}</div></div><div class="right">2027년 2월 9일 ~ 12일<br>기타큐슈 · 고쿠라</div></div>`+
+   (ok?`<div class="days">${days.map(x=>`<div>${md(x.d)}${ic(x.c)}<b>${x.lo}°/${x.hi}°</b><span class="rain">비 ${x.r}%</span></div>`).join("")}</div>
+   <p class="advice"><i data-lucide="shirt"></i>${advice(cold.f,Math.max(...days.map(x=>x.r)),Math.max(...days.map(x=>x.w)),null).replace(/^(.*?)요\./,`여행 중 가장 추운 날은 ${md(cold.d)}, 체감 ${R(cold.f)}° 정도예요.`)} 예보는 날이 가까워질수록 정확해져요.</p>`
+   :`<p class="advice"><i data-lucide="calendar-clock"></i>여행 날짜 예보는 <b>1월 25일쯤부터</b> 여기에 4일치로 보여요. 그때부터 날마다 들어와 확인하세요.</p>`)+SEA(0);
+ }else{
+  box.innerHTML=`<p class="sub">즐거운 여행이었길 바라요!</p><div class="big">${ic(W.current.weather_code)}${R(W.current.temperature_2m)}°</div>`+SEA(0);
+ }
+ icons();
+}).catch(()=>{const dd=R((new Date(TRIP[0]+"T00:00:00+09:00")-new Date(TODAY+"T00:00:00+09:00"))/864e5);box.innerHTML=(dd>0?`<div class="row"><div><p class="sub">여행까지</p><div class="big">D-${dd}</div></div><div class="right">2027년 2월 9일 ~ 12일<br>기타큐슈 · 고쿠라</div></div>`:"")+`<p class="advice"><i data-lucide="wifi-off"></i>인터넷 연결이 약해서 날씨를 불러오지 못했어요.</p><button class="btn" id="retry" style="color:#fff;border-color:#fff;background:none;width:100%;font:inherit;font-weight:600"><i data-lucide="refresh-cw"></i>다시 불러오기</button><a class="btn" style="color:#fff;border-color:#fff" href="https://www.google.com/search?q=%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82+%E5%A4%A9%E6%B0%97" target="_blank" rel="noopener">구글에서 날씨 보기</a>`+SEA(0);icons();$("#retry").onclick=()=>{box.innerHTML=`<p class="sub">날씨를 불러오고 있어요…</p>`;load()}});load();
+icons();
+}
+</script>
+</body></html>
